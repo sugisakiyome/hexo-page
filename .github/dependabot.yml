@@ -3,5 +3,10 @@ updates:
 - package-ecosystem: npm
   directory: "/"
   schedule:
-    interval: daily
-  open-pull-requests-limit: 20
+    interval: weekly
+  open-pull-requests-limit: 3
+  # 大版本跃迁（hexo 7→8、renderer 6→7）会打断主题与插件的 renderer 契约，
+  # 自动提 PR 不等于可以自动合并；只让 patch/minor 进来，主版本升级人工评估。
+  ignore:
+    - dependency-name: "*"
+      update-types: ["version-update:semver-major"]
