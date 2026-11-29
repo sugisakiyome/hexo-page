@@ -7,13 +7,15 @@ title: Hexo
 subtitle: ''
 description: ''
 keywords:
-author: John Doe
-language: en
-timezone: ''
+author: sugisakiyome
+language: zh-CN
+timezone: 'Asia/Shanghai'
 
 # URL
-## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+## 项目页：https://<user>.github.io/<repo> → root 必须带仓库名，否则全站 404
+## 绑自定义域名后：url 换成域名，root 改回 /（否则同样全站 404）
+url: https://sugisakiyome.github.io/hexo-page
+root: /hexo-page/
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
