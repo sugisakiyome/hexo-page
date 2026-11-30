@@ -1,0 +1,13 @@
+<section class="archive">
+  <h1 class="archive-title"><%= page.archive ? (page.year ? page.year + ' 年' : '全部文章') : (page.title || '归档') %></h1>
+  <% var currentYear = null; page.posts.each(function(post){ %>
+    <% var y = date(post.date, 'YYYY'); %>
+    <% if (y !== currentYear) { currentYear = y; %>
+      <h2 class="archive-year"><%= y %></h2>
+    <% } %>
+    <div class="archive-item">
+      <time><%= date(post.date, 'MM-DD') %></time>
+      <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+    </div>
+  <% }) %>
+</section>

@@ -1,0 +1,8 @@
+<section class="archive">
+  <h1 class="archive-title">分类</h1>
+  <div class="cloud">
+    <% site.categories.each(function(cat){ %>
+      <a class="cloud-item" href="<%- url_for(cat.path) %>"><%= cat.name %><span><%= cat.length %></span></a>
+    <% }) %>
+  </div>
+</section>

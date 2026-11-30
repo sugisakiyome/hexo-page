@@ -1,0 +1,8 @@
+<section class="archive">
+  <h1 class="archive-title">标签</h1>
+  <div class="cloud">
+    <% site.tags.each(function(tag){ %>
+      <a class="cloud-item" href="<%- url_for(tag.path) %>"><%= tag.name %><span><%= tag.length %></span></a>
+    <% }) %>
+  </div>
+</section>

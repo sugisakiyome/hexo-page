@@ -1,0 +1,18 @@
+<article class="post">
+  <header class="post-header">
+    <div class="post-kicker"><%= date(page.date, 'YYYY-MM-DD') %><% if (page.categories && page.categories.length) { %> &middot; <% page.categories.each(function(c,i){ %><%= c.name %><% if (i < page.categories.length - 1) { %>, <% } %><% }) %><% } %></div>
+    <h1 class="post-title"><%= page.title %></h1>
+  </header>
+  <div class="post-content"><%- page.content %></div>
+  <footer class="post-footer">
+    <% if (page.tags && page.tags.length) { %>
+    <div class="post-tags">
+      <% page.tags.each(function(t){ %><a href="<%- url_for(t.path) %>">#<%= t.name %></a><% }) %>
+    </div>
+    <% } %>
+    <nav class="post-nav">
+      <% if (page.prev) { %><a class="post-nav-prev" href="<%- url_for(page.prev.path) %>">&larr; <%= page.prev.title %></a><% } else { %><span></span><% } %>
+      <% if (page.next) { %><a class="post-nav-next" href="<%- url_for(page.next.path) %>"><%= page.next.title %> &rarr;</a><% } %>
+    </nav>
+  </footer>
+</article>

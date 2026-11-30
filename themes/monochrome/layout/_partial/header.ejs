@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="<%- url_for('/') %>"><%= config.title %></a>
+    <nav class="site-nav">
+      <% Object.keys(theme.menu || {}).forEach(function(name){ %>
+        <a href="<%- url_for(theme.menu[name]) %>"><%= name %></a>
+      <% }) %>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+<section class="archive">
+  <h1 class="archive-title"># <%= page.tag || page.title %></h1>
+  <% page.posts.each(function(post){ %>
+    <div class="archive-item">
+      <time><%= date(post.date, 'YYYY-MM-DD') %></time>
+      <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+    </div>
+  <% }) %>
+</section>
