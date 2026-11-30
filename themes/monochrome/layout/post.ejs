@@ -3,6 +3,10 @@
     <div class="post-kicker"><%= date(page.date, 'YYYY-MM-DD') %><% if (typeof wordcount === 'function') { %> &middot; <%= wordcount(page.content) %> 字 &middot; 约 <%= min2read(page.content) %> 分钟<% } %><% if (page.categories && page.categories.length) { %> &middot; <% page.categories.each(function(c,i){ %><%= c.name %><% if (i < page.categories.length - 1) { %>, <% } %><% }) %><% } %></div>
     <h1 class="post-title"><%= page.title %></h1>
   </header>
+  <nav class="toc" id="toc" hidden>
+    <p class="toc-title">目录</p>
+    <ol class="toc-list" id="toc-list"></ol>
+  </nav>
   <div class="post-content"><%- page.content %></div>
   <footer class="post-footer">
     <% if (page.tags && page.tags.length) { %>
@@ -16,3 +20,4 @@
     </nav>
   </footer>
 </article>
+<script src="<%- url_for('/js/toc.js') %>"></script>
