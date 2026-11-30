@@ -2,4 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= page.title ? page.title + ' | ' + config.title : config.title %></title>
 <% if (page.description || config.description) { %><meta name="description" content="<%= page.description || config.description %>"><% } %>
+<link rel="icon" href="<%- url_for('/favicon.svg') %>" type="image/svg+xml">
+<meta name="theme-color" content="#3b464a">
+<link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
 <link rel="stylesheet" href="<%- url_for('/css/style.css') %>">

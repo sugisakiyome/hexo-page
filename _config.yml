@@ -100,6 +100,12 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: monochrome
 
+# Feed（atom.xml）—— 由 hexo-generator-feed 生成，head 里已挂 alternate 链接
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
