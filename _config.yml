@@ -110,3 +110,17 @@ feed:
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
+# 站点地图
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: true
+  categories: true
+
+# 本地搜索索引（hexo-generator-searchdb）
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html

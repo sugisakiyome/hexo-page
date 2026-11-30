@@ -1,0 +1,9 @@
+<section class="archive search-page" id="search-page" data-index="<%- url_for('/search.xml') %>">
+  <h1 class="archive-title">搜索</h1>
+  <div class="search-box">
+    <input id="search-input" type="search" placeholder="输入关键词，回车搜索…" autocomplete="off" spellcheck="false">
+  </div>
+  <p class="search-status" id="search-status"></p>
+  <div class="search-results" id="search-results"></div>
+</section>
+<script src="<%- url_for('/js/search.js') %>"></script>
