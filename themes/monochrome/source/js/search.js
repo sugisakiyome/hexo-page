@@ -6,10 +6,24 @@
   var status = document.getElementById('search-status');
   var indexUrl = page.getAttribute('data-index');
   var cache = null;
+  var pending = null;
+  var seq = 0;
+
+  // 纯文本化只做一次：每按一个键就把全文 innerHTML 重解析一遍是 O(文章数 × 全文长度)，
+  // 文章攒到几十篇以后输入会明显发涩。
+  function toPlain(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
+  }
 
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch(indexUrl).then(function (r) { return r.text(); }).then(function (txt) {
+    if (pending) return pending;
+    pending = fetch(indexUrl).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (txt) {
       var doc = new DOMParser().parseFromString(txt, 'text/xml');
       var entries = doc.getElementsByTagName('entry');
       cache = [];
@@ -19,20 +33,24 @@
           var n = e.getElementsByTagName(tag)[0];
           return n ? n.textContent : '';
         };
-        cache.push({ title: pick('title'), url: pick('url'), content: pick('content'), date: pick('updated') });
+        var plain = toPlain(pick('content'));
+        cache.push({
+          title: pick('title'),
+          url: pick('url'),
+          text: plain,
+          haystack: (pick('title') + ' ' + plain).toLowerCase()
+        });
       }
       return cache;
     });
+    return pending;
   }
 
-  function plain(html) {
-    var d = document.createElement('div');
-    d.innerHTML = html;
-    var text = (d.textContent || '').replace(/\s+/g, ' ').trim();
-    return text;
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
-
-  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
   function snippetHtml(text, q) {
     var i = text.toLowerCase().indexOf(q.toLowerCase());
@@ -48,21 +66,24 @@
 
   function render(q) {
     q = q.trim();
+    var myTurn = ++seq;
     if (!q) { box.innerHTML = ''; status.textContent = ''; return; }
+    if (!cache) status.textContent = '正在加载索引…';
     load().then(function (posts) {
+      if (myTurn !== seq) return;            // 输入太快时丢弃过期渲染，避免结果回跳
       var lq = q.toLowerCase();
-      var hits = posts.filter(function (p) {
-        return (p.title + ' ' + plain(p.content)).toLowerCase().indexOf(lq) >= 0;
-      });
+      var hits = posts.filter(function (p) { return p.haystack.indexOf(lq) >= 0; });
       status.textContent = hits.length ? '找到 ' + hits.length + ' 篇' : '没找到……换个词试试？';
       box.innerHTML = hits.map(function (p) {
-        var body = snippetHtml(plain(p.content), q);
         return '<article class="post-card"><div class="card-body">' +
-          '<h2 class="card-title"><a href="' + p.url + '">' + esc(p.title) + '</a></h2>' +
-          '<p class="card-excerpt">' + body + '</p>' +
+          '<h2 class="card-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h2>' +
+          '<p class="card-excerpt">' + snippetHtml(p.text, q) + '</p>' +
           '</div></article>';
       }).join('');
-    }).catch(function () { status.textContent = '索引加载失败'; });
+    }).catch(function () {
+      if (myTurn !== seq) return;
+      status.textContent = '索引加载失败';
+    });
   }
 
   var params = new URLSearchParams(location.search);

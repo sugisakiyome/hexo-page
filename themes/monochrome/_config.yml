@@ -1,6 +1,7 @@
 # Monochrome for Hexo
 menu:
   首页: /
+  分类: /categories/
   归档: /archives/
   标签: /tags/
   搜索: /search/

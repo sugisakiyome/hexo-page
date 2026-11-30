@@ -1,4 +1,9 @@
 <footer class="site-footer">
-  <p>&copy; <%= theme.since || date(new Date(), 'YYYY') %>&ndash;<%= date(new Date(), 'YYYY') %> <%= config.author %></p>
+  <%
+    var nowYear = date(new Date(), 'YYYY');
+    var sinceYear = theme.since || nowYear;
+    var range = String(sinceYear) === String(nowYear) ? nowYear : sinceYear + '–' + nowYear;
+  %>
+  <p>&copy; <%= range %> <%= config.author %></p>
   <p>Powered by <a href="https://hexo.io">Hexo</a> &middot; Monochrome</p>
 </footer>
