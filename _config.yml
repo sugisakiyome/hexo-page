@@ -19,7 +19,7 @@ root: /hexo-page/
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
-  trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
+  trailing_index: false # /about/ 而不是 /about/index.html——sitemap 与 canonical 保持一致
   trailing_html: true # Set to false to remove trailing '.html' from permalinks
 
 # Directory
